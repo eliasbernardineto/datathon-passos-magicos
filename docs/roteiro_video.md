@@ -19,10 +19,10 @@ A divisão por pessoa é só uma sugestão. Se um integrante gravar tudo, o rote
 1. Abram quatro abas, já carregadas e nesta ordem:
    * Catalog Explorer em `workspace` > `passos_gold` > `fato_aluno_ano`;
    * o dashboard publicado, na página **1. Visão geral**;
-   * o agente Genie **Passos Mágicos · Analista de dados PEDE**;
+   * o agente Genie **Passos Mágicos · Analista de dados PEDE** (menu Genie Agents);
    * a apresentação em PDF, no slide 11 (Recomendações).
 2. O SQL warehouse desliga depois de alguns minutos sem uso. Abram o dashboard um minuto antes de gravar, para ele já estar ligado.
-3. **Deixem a conversa do Genie pronta.** Cada resposta leva uns 15 segundos, e três perguntas ao vivo não cabem no tempo. Antes de gravar, façam as três perguntas do bloco 4 em uma conversa só. Na gravação, rolem a conversa e narrem. Se quiserem mostrar o Genie respondendo, façam ao vivo só a terceira pergunta.
+3. **Deixem a conversa do Genie pronta.** Na tela do agente, o seletor ao lado da caixa de pergunta fica em **Agent**: cada resposta leva de 30 segundos a 1 minuto e vem com gráfico e texto. Três perguntas ao vivo não cabem no tempo. Antes de gravar, façam as três perguntas do bloco 4 em uma conversa só e confiram os números com os do roteiro. Na gravação, rolem a conversa e narrem.
 4. Gravem a tela com a câmera no canto (Loom, OBS, Zoom ou Teams fazem isso). Quem fala precisa aparecer pelo menos na abertura e no encerramento.
 5. Ensaiem uma vez com cronômetro. Se passar de 5 minutos, cortem primeiro a página 2 do dashboard (bloco 3).
 
@@ -60,11 +60,11 @@ A divisão por pessoa é só uma sugestão. Se um integrante gravar tudo, o rote
 
 ## Bloco 4 · Genie · 2:20 a 4:15 · Leonardo
 
-**Tela: configuração do agente (20 s).** Abram as instruções e as consultas de exemplo do agente e rolem rapidamente.
+**Tela: configuração do agente (20 s).** Cliquem em **Configure**, no alto à direita, e rolem rapidamente as instruções e as consultas de exemplo.
 
 > "O Genie não recebeu só as tabelas. Recebeu as regras do negócio: como comparar anos, sobre quem calcular percentuais e o que não dá para afirmar. Recebeu também métricas, consultas de exemplo e perguntas sugeridas. Tudo isso está em código no repositório."
 
-**Tela: conversa com o Genie (60 s).** Rolem a conversa já pronta, parando em cada resposta. Em uma delas, cliquem em **Show generated code** para mostrar o SQL. As três perguntas, feitas em uma conversa só:
+**Tela: conversa com o Genie (60 s).** Rolem a conversa já pronta, parando em cada resposta. Em uma delas, cliquem em **Show code** para mostrar o SQL. As três perguntas, feitas em uma conversa só:
 
 1. `O IDA médio caiu de 2024 para 2025. Olhando só os alunos avaliados nos dois anos, qual foi a variação média do IDA em cada fase de origem?`
 2. `A variação do IDA foi diferente para quem avançou de fase e para quem continuou na mesma fase?`
@@ -72,7 +72,7 @@ A divisão por pessoa é só uma sugestão. Se um integrante gravar tudo, o rote
 
 > "O painel mostra que o desempenho caiu em 2025. Com o Genie vamos além. Primeira pergunta: em quais fases? A queda está no Alfa e nas Fases 1 e 2. Segunda: foi diferente para quem avançou de fase? Sim. Quem avançou perdeu 0,64 ponto, quem ficou perdeu 0,20. Terceira: o engajamento caiu? Não, subiu de 8,45 para 8,67. Então a hipótese não é desinteresse, é a passagem de fase nas séries iniciais. A recomendação é reforçar essa passagem."
 
-**Tela: validação (35 s).** Abram a aba **Benchmarks** do agente. Como alternativa, a tabela `passos_gold.genie_validacao` no Catalog Explorer, aba Sample Data.
+**Tela: validação (35 s).** No agente, abram a aba **Benchmark** e fiquem em **Questions (15)**: são as perguntas de validação, cada uma com o SQL de referência. Como alternativa, mostrem a tabela `passos_gold.genie_validacao` no Catalog Explorer, aba Sample Data. A sub-aba Runs está vazia porque a validação rodou pela API e ficou gravada nessa tabela.
 
 > "Para confiar no Genie, fizemos quinze perguntas pela API e comparamos cada resposta com um SQL de referência. Na primeira rodada, doze respostas iguais. Uma divergência era erro do Genie, que calculou 100% de alunos em Topázio. Outra mostrou que o erro era nosso: a referência contava universitários sem INDE. Corrigimos a definição em toda a camada e rodamos de novo: quinze de quinze."
 
