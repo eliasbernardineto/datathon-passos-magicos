@@ -1,0 +1,301 @@
+{
+  "V01": {
+    "pergunta": "Qual foi o percentual de alunos em fase em cada ano, na régua comparável entre anos?",
+    "o_que_testa": "Usar a defasagem harmonizada, e não a régua oficial, que mudou em 2025, e calcular só sobre avaliados.",
+    "sql_de_referencia": "SELECT ano,\n       ROUND(100 * AVG(CASE WHEN nivel_defasagem_harmonizado = 'Em fase' THEN 1.0 ELSE 0.0 END), 1) AS pct_em_fase\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE avaliado\nGROUP BY ano\nORDER BY ano",
+    "resultado_esperado": [
+      [
+        2022,
+        "30.1"
+      ],
+      [
+        2023,
+        "41.6"
+      ],
+      [
+        2024,
+        "49.3"
+      ],
+      [
+        2025,
+        "66.5"
+      ]
+    ]
+  },
+  "V02": {
+    "pergunta": "Em 2025, quantos alunos há em cada nível de defasagem pela régua oficial do ano?",
+    "o_que_testa": "Distinguir a régua oficial (nivel_defasagem) da comparável quando a pergunta pede a oficial.",
+    "sql_de_referencia": "SELECT nivel_defasagem,\n       COUNT(DISTINCT id_aluno) AS alunos\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE ano = 2025\nGROUP BY nivel_defasagem\nORDER BY nivel_defasagem",
+    "resultado_esperado": [
+      [
+        "Em fase",
+        444
+      ],
+      [
+        "Moderada",
+        543
+      ],
+      [
+        "Severa",
+        74
+      ]
+    ]
+  },
+  "V03": {
+    "pergunta": "Considerando só os alunos avaliados em 2024 e também em 2025, qual foi a variação média do IDA?",
+    "o_que_testa": "Evolução dos mesmos alunos: usar a tabela de transições, e não a diferença entre as médias gerais.",
+    "sql_de_referencia": "SELECT ROUND(AVG(variacao_ida), 2) AS variacao_media_ida\nFROM workspace.passos_gold.fato_transicao_anual\nWHERE ano_origem = 2024 AND ano_destino = 2025",
+    "resultado_esperado": [
+      [
+        -0.56
+      ]
+    ]
+  },
+  "V04": {
+    "pergunta": "Qual é o IDA médio em cada faixa de engajamento?",
+    "o_que_testa": "Agrupar pela faixa pronta (faixa_ieg) e usar média.",
+    "sql_de_referencia": "SELECT faixa_ieg,\n       ROUND(AVG(ida), 2) AS ida_medio\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE avaliado\nGROUP BY faixa_ieg\nORDER BY faixa_ieg",
+    "resultado_esperado": [
+      [
+        "1. Abaixo de 7",
+        4.45
+      ],
+      [
+        "2. De 7 a 8",
+        5.6
+      ],
+      [
+        "3. De 8 a 9",
+        6.32
+      ],
+      [
+        "4. De 9 a 10",
+        7.14
+      ]
+    ]
+  },
+  "V05": {
+    "pergunta": "Qual a correlação entre engajamento (IEG) e desempenho (IDA) em cada ano?",
+    "o_que_testa": "Usar a função de correlação por ano.",
+    "sql_de_referencia": "SELECT ano,\n       ROUND(CORR(ieg, ida), 2) AS correlacao_ieg_ida\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE avaliado\nGROUP BY ano\nORDER BY ano",
+    "resultado_esperado": [
+      [
+        2022,
+        0.56
+      ],
+      [
+        2023,
+        0.46
+      ],
+      [
+        2024,
+        0.55
+      ],
+      [
+        2025,
+        0.61
+      ]
+    ]
+  },
+  "V06": {
+    "pergunta": "Em cada ano, que percentual dos alunos avaliados tem autoavaliação muito acima do desempenho?",
+    "o_que_testa": "Reconhecer o valor da categoria em perfil_autoavaliacao e calcular o percentual só sobre avaliados.",
+    "sql_de_referencia": "SELECT ano,\n       ROUND(100 * AVG(CASE WHEN perfil_autoavaliacao = 'Percepção muito acima do desempenho' THEN 1.0 ELSE 0.0 END), 1) AS pct_muito_acima\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE avaliado\nGROUP BY ano\nORDER BY ano",
+    "resultado_esperado": [
+      [
+        2022,
+        "35.8"
+      ],
+      [
+        2023,
+        "21.7"
+      ],
+      [
+        2024,
+        "35.3"
+      ],
+      [
+        2025,
+        "41.3"
+      ]
+    ]
+  },
+  "V07": {
+    "pergunta": "Qual foi o IPS médio em cada ano?",
+    "o_que_testa": "Média simples; a resposta deve alertar para a quebra de 2023.",
+    "sql_de_referencia": "SELECT ano,\n       ROUND(AVG(ips), 2) AS ips_medio\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE avaliado\nGROUP BY ano\nORDER BY ano",
+    "resultado_esperado": [
+      [
+        2022,
+        6.91
+      ],
+      [
+        2023,
+        5.13
+      ],
+      [
+        2024,
+        6.83
+      ],
+      [
+        2025,
+        6.77
+      ]
+    ]
+  },
+  "V08": {
+    "pergunta": "Em 2025, qual o IPP médio dos alunos em fase e dos alunos defasados, na régua comparável?",
+    "o_que_testa": "Agrupar Moderada e Severa como defasados, usando a régua comparável.",
+    "sql_de_referencia": "SELECT CASE WHEN nivel_defasagem_harmonizado = 'Em fase' THEN 'Em fase' ELSE 'Defasado' END AS situacao,\n       ROUND(AVG(ipp), 2) AS ipp_medio\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE ano = 2025 AND avaliado\nGROUP BY CASE WHEN nivel_defasagem_harmonizado = 'Em fase' THEN 'Em fase' ELSE 'Defasado' END\nORDER BY situacao",
+    "resultado_esperado": [
+      [
+        "Defasado",
+        7.34
+      ],
+      [
+        "Em fase",
+        7.79
+      ]
+    ]
+  },
+  "V09": {
+    "pergunta": "Qual o percentual de alunos na Pedra Topázio em cada ano?",
+    "o_que_testa": "Percentual sobre os alunos avaliados, e não sobre todos os alunos da base.",
+    "sql_de_referencia": "SELECT ano,\n       ROUND(100 * AVG(CASE WHEN pedra = 'Topázio' THEN 1.0 ELSE 0.0 END), 1) AS pct_topazio\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE avaliado\nGROUP BY ano\nORDER BY ano",
+    "resultado_esperado": [
+      [
+        2022,
+        "15.1"
+      ],
+      [
+        2023,
+        "24.9"
+      ],
+      [
+        2024,
+        "30.9"
+      ],
+      [
+        2025,
+        "32.0"
+      ]
+    ]
+  },
+  "V10": {
+    "pergunta": "Quantos alunos estão em cada prioridade de acompanhamento em 2025?",
+    "o_que_testa": "Contagem por categoria no ano mais recente.",
+    "sql_de_referencia": "SELECT prioridade_acompanhamento,\n       COUNT(DISTINCT id_aluno) AS alunos\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE ano = 2025 AND avaliado\nGROUP BY prioridade_acompanhamento\nORDER BY prioridade_acompanhamento",
+    "resultado_esperado": [
+      [
+        "1. Alta",
+        207
+      ],
+      [
+        "2. Média",
+        226
+      ],
+      [
+        "3. Baixa",
+        628
+      ]
+    ]
+  },
+  "V11": {
+    "pergunta": "Qual a taxa de permanência no ano seguinte para cada prioridade de acompanhamento?",
+    "o_que_testa": "Permanência: só avaliados, fases Alfa a 6 e anos com ano seguinte conhecido.",
+    "sql_de_referencia": "SELECT prioridade_acompanhamento,\n       ROUND(100 * AVG(CASE WHEN presente_no_ano_seguinte THEN 1.0 ELSE 0.0 END), 1) AS taxa_permanencia\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE avaliado\n  AND fase_harmonizada <= 6\n  AND presente_no_ano_seguinte IS NOT NULL\nGROUP BY prioridade_acompanhamento\nORDER BY prioridade_acompanhamento",
+    "resultado_esperado": [
+      [
+        "1. Alta",
+        "48.2"
+      ],
+      [
+        "2. Média",
+        "68.1"
+      ],
+      [
+        "3. Baixa",
+        "82.6"
+      ]
+    ]
+  },
+  "V12": {
+    "pergunta": "De 2024 para 2025, quantos alunos subiram, mantiveram ou caíram de Pedra?",
+    "o_que_testa": "Movimento de Pedra dos mesmos alunos em uma transição específica.",
+    "sql_de_referencia": "SELECT movimento_pedra,\n       COUNT(*) AS alunos\nFROM workspace.passos_gold.fato_transicao_anual\nWHERE ano_origem = 2024 AND ano_destino = 2025\nGROUP BY movimento_pedra\nORDER BY movimento_pedra",
+    "resultado_esperado": [
+      [
+        "Caiu",
+        247
+      ],
+      [
+        "Manteve",
+        387
+      ],
+      [
+        "Subiu",
+        119
+      ]
+    ]
+  },
+  "V13": {
+    "pergunta": "Qual a taxa de permanência no ano seguinte por Pedra?",
+    "o_que_testa": "Permanência por categoria ordenada, com as mesmas restrições da V11.",
+    "sql_de_referencia": "SELECT pedra,\n       ROUND(100 * AVG(CASE WHEN presente_no_ano_seguinte THEN 1.0 ELSE 0.0 END), 1) AS taxa_permanencia\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE avaliado\n  AND fase_harmonizada <= 6\n  AND presente_no_ano_seguinte IS NOT NULL\nGROUP BY pedra, pedra_ordem\nORDER BY pedra_ordem",
+    "resultado_esperado": [
+      [
+        "Quartzo",
+        "44.4"
+      ],
+      [
+        "Ágata",
+        "63.4"
+      ],
+      [
+        "Ametista",
+        "77.1"
+      ],
+      [
+        "Topázio",
+        "86.3"
+      ]
+    ]
+  },
+  "V14": {
+    "pergunta": "Em 2025, qual o INDE médio por tipo de escola?",
+    "o_que_testa": "Reconhecer 'tipo de escola' como tipo_instituicao.",
+    "sql_de_referencia": "SELECT tipo_instituicao,\n       ROUND(AVG(inde), 2) AS inde_medio\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE ano = 2025 AND avaliado\nGROUP BY tipo_instituicao\nORDER BY inde_medio DESC",
+    "resultado_esperado": [
+      [
+        "Não informado",
+        8.58
+      ],
+      [
+        "Privada com bolsa ou parceria",
+        8.49
+      ],
+      [
+        "Outra situação",
+        8.4
+      ],
+      [
+        "Privada",
+        7.89
+      ],
+      [
+        "Pública",
+        7.2
+      ]
+    ]
+  },
+  "V15": {
+    "pergunta": "Quantos alunos novatos de 2024 não voltaram em 2025?",
+    "o_que_testa": "Combinar novato, permanência e as restrições de fase.",
+    "sql_de_referencia": "SELECT COUNT(DISTINCT id_aluno) AS novatos_que_nao_voltaram\nFROM workspace.passos_gold.fato_aluno_ano\nWHERE ano = 2024\n  AND avaliado\n  AND ingressante_no_ano\n  AND fase_harmonizada <= 6\n  AND presente_no_ano_seguinte = false",
+    "resultado_esperado": [
+      [
+        107
+      ]
+    ]
+  }
+}

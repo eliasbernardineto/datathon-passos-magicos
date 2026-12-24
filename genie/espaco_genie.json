@@ -1,0 +1,1195 @@
+{
+  "version": 2,
+  "config": {
+    "sample_questions": [
+      {
+        "id": "1ba07198a9207f80370aa9162dd58c67",
+        "question": [
+          "A autoavaliação dos alunos é coerente com o desempenho?"
+        ]
+      },
+      {
+        "id": "4368fa6250960fbd827f8572bfe32ce0",
+        "question": [
+          "Quais sinais de atenção são mais comuns entre os alunos de prioridade Alta?"
+        ]
+      },
+      {
+        "id": "4ef65508a668dde0c557e4179ac56a8e",
+        "question": [
+          "Qual a relação entre engajamento (IEG) e permanência no programa?"
+        ]
+      },
+      {
+        "id": "77f0bda46386cba290ad77d49c8fb8ec",
+        "question": [
+          "Como evoluiu o percentual de alunos em fase de 2022 a 2025 na régua comparável?"
+        ]
+      },
+      {
+        "id": "7e754ab0098fcc7f5089d0d6443f69e0",
+        "question": [
+          "Como mudou a distribuição das Pedras de 2022 a 2025?"
+        ]
+      },
+      {
+        "id": "8ac22a418830d9efb9a7779fca08c603",
+        "question": [
+          "Novatos e veteranos têm resultados diferentes?"
+        ]
+      },
+      {
+        "id": "9e6b36835905b7cd7c93f293cacb6e11",
+        "question": [
+          "Em quais fases estão os alunos com defasagem em 2025?"
+        ]
+      },
+      {
+        "id": "b5552f74e76fd42682739c5b4ba23914",
+        "question": [
+          "Quais limitações dos dados devo considerar antes de tirar conclusões?"
+        ]
+      },
+      {
+        "id": "d17d6ee375927f70aaea4749506b5484",
+        "question": [
+          "O desempenho (IDA) dos mesmos alunos melhorou ou piorou de 2024 para 2025?"
+        ]
+      },
+      {
+        "id": "ec28daaadb8aa0f58c3f76ce6f12d3ec",
+        "question": [
+          "Quantos alunos estão em prioridade Alta em 2025 e em quais fases?"
+        ]
+      }
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "identifier": "workspace.passos_gold.dim_aluno",
+        "description": [
+          "Uma linha por aluno: gênero, ano de ingresso, anos em que aparece na base, primeira e última Pedra e trajetória. Use para perfil e trajetória de alunos."
+        ],
+        "column_configs": [
+          {
+            "column_name": "trajetoria_pedra",
+            "synonyms": [
+              "trajetória",
+              "histórico de pedras"
+            ]
+          },
+          {
+            "column_name": "ultima_pedra",
+            "synonyms": [
+              "pedra mais recente"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "workspace.passos_gold.dim_fase",
+        "description": [
+          "Descrição das fases: ano escolar, idade ideal, fase na escala comparável e fórmula do INDE. A estrutura de fases mudou em 2025."
+        ]
+      },
+      {
+        "identifier": "workspace.passos_gold.dim_indicador",
+        "description": [
+          "Dicionário dos indicadores: o que cada um mede, como é calculado, peso no INDE, anos disponíveis e cuidados de interpretação."
+        ]
+      },
+      {
+        "identifier": "workspace.passos_gold.fato_aluno_ano",
+        "description": [
+          "Tabela principal. Uma linha por aluno e ano (2022 a 2025), com indicadores, fase, defasagem, Pedra, variação em relação ao ano anterior, permanência no ano seguinte e prioridade de acompanhamento. Use esta tabela para quase todas as perguntas."
+        ],
+        "column_configs": [
+          {
+            "column_name": "ano",
+            "synonyms": [
+              "ano de referência",
+              "edição do PEDE"
+            ]
+          },
+          {
+            "column_name": "defasagem_harmonizada",
+            "synonyms": [
+              "fases de atraso",
+              "anos de atraso"
+            ]
+          },
+          {
+            "column_name": "etapa_ensino",
+            "synonyms": [
+              "etapa",
+              "ciclo"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "faixa_ida",
+            "synonyms": [
+              "faixa de desempenho"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "faixa_ieg",
+            "synonyms": [
+              "faixa de engajamento"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "fase_harmonizada_nome",
+            "synonyms": [
+              "fase",
+              "fase comparável",
+              "nível"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "genero",
+            "synonyms": [
+              "gênero",
+              "sexo"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "iaa",
+            "synonyms": [
+              "autoavaliação",
+              "percepção do aluno"
+            ]
+          },
+          {
+            "column_name": "ian",
+            "synonyms": [
+              "adequação de nível",
+              "adequação ao nível"
+            ]
+          },
+          {
+            "column_name": "id_aluno",
+            "synonyms": [
+              "aluno",
+              "estudante",
+              "RA",
+              "matrícula"
+            ]
+          },
+          {
+            "column_name": "ida",
+            "synonyms": [
+              "desempenho acadêmico",
+              "desempenho",
+              "rendimento",
+              "notas"
+            ]
+          },
+          {
+            "column_name": "ieg",
+            "synonyms": [
+              "engajamento",
+              "participação",
+              "entrega de tarefas"
+            ]
+          },
+          {
+            "column_name": "inde",
+            "synonyms": [
+              "índice de desenvolvimento educacional",
+              "nota geral",
+              "índice geral"
+            ]
+          },
+          {
+            "column_name": "ingressante_no_ano",
+            "synonyms": [
+              "novato",
+              "calouro",
+              "entrou no ano"
+            ]
+          },
+          {
+            "column_name": "ipp",
+            "synonyms": [
+              "psicopedagógico",
+              "avaliação psicopedagógica"
+            ]
+          },
+          {
+            "column_name": "ips",
+            "synonyms": [
+              "psicossocial",
+              "aspectos psicossociais"
+            ]
+          },
+          {
+            "column_name": "ipv",
+            "synonyms": [
+              "ponto de virada"
+            ]
+          },
+          {
+            "column_name": "linha_origem",
+            "exclude": true
+          },
+          {
+            "column_name": "movimento_pedra",
+            "synonyms": [
+              "mudança de pedra",
+              "subiu ou caiu de pedra"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "nivel_defasagem",
+            "synonyms": [
+              "defasagem oficial"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "nivel_defasagem_harmonizado",
+            "synonyms": [
+              "defasagem",
+              "defasagem comparável",
+              "atraso escolar"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "nota_ingles",
+            "synonyms": [
+              "inglês"
+            ]
+          },
+          {
+            "column_name": "nota_matematica",
+            "synonyms": [
+              "matemática"
+            ]
+          },
+          {
+            "column_name": "nota_portugues",
+            "synonyms": [
+              "português"
+            ]
+          },
+          {
+            "column_name": "pedra",
+            "synonyms": [
+              "classificação",
+              "pedra-conceito",
+              "faixa do INDE"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "perfil_autoavaliacao",
+            "synonyms": [
+              "coerência da autoavaliação"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "pontos_de_atencao",
+            "synonyms": [
+              "pontuação de risco",
+              "pontos de risco"
+            ]
+          },
+          {
+            "column_name": "presente_no_ano_seguinte",
+            "synonyms": [
+              "permanência",
+              "continuou no programa",
+              "retenção"
+            ]
+          },
+          {
+            "column_name": "prioridade_acompanhamento",
+            "synonyms": [
+              "risco",
+              "nível de risco",
+              "prioridade",
+              "alunos em risco"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "ra_origem",
+            "exclude": true
+          },
+          {
+            "column_name": "sinais_de_atencao",
+            "synonyms": [
+              "motivos do risco",
+              "sinais de risco"
+            ]
+          },
+          {
+            "column_name": "situacao_avaliacao",
+            "synonyms": [
+              "situação da avaliação"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "tipo_instituicao",
+            "synonyms": [
+              "tipo de escola",
+              "rede de ensino",
+              "escola pública ou privada"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "workspace.passos_gold.fato_transicao_anual",
+        "description": [
+          "Uma linha por aluno e par de anos seguidos em que ele foi avaliado nos dois (2022→2023, 2023→2024, 2024→2025), com valores de origem, destino e variação de cada indicador. Use para perguntas sobre a evolução dos MESMOS alunos."
+        ],
+        "column_configs": [
+          {
+            "column_name": "movimento_pedra",
+            "synonyms": [
+              "mudança de pedra"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "pedra_destino",
+            "synonyms": [
+              "pedra no segundo ano"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "pedra_origem",
+            "synonyms": [
+              "pedra no primeiro ano"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "transicao",
+            "synonyms": [
+              "par de anos",
+              "de um ano para o outro"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "variacao_ida",
+            "synonyms": [
+              "evolução do desempenho"
+            ]
+          },
+          {
+            "column_name": "variacao_inde",
+            "synonyms": [
+              "evolução do INDE",
+              "diferença do INDE"
+            ]
+          }
+        ]
+      },
+      {
+        "identifier": "workspace.passos_gold.qualidade_dados",
+        "description": [
+          "Resultado das verificações de qualidade dos dados (OK, Alerta ou Falha), com as limitações conhecidas da base."
+        ],
+        "column_configs": [
+          {
+            "column_name": "grupo",
+            "synonyms": [
+              "tipo de verificação"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "resultado",
+            "synonyms": [
+              "situação da verificação"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      }
+    ],
+    "metric_views": [
+      {
+        "identifier": "workspace.passos_gold.metricas_pede",
+        "description": [
+          "Métricas oficiais do projeto (INDE médio, % em fase, % Topázio, permanência, % em prioridade Alta etc.). Consulte com MEASURE(nome_da_medida) e GROUP BY nas dimensões."
+        ]
+      }
+    ]
+  },
+  "instructions": {
+    "text_instructions": [
+      {
+        "id": "5c32917a77a14cff49921093951111cb",
+        "content": [
+          "# Papel\n",
+          "Você é o analista de dados da Associação Passos Mágicos, ONG que apoia a educação de crianças e jovens em situação de vulnerabilidade em Embu-Guaçu (SP). Responda sempre em português do Brasil. Arredonde percentuais para 1 casa e notas para 2 casas. Termine com uma frase curta dizendo o que o número significa para a gestão do programa.\n",
+          "\n",
+          "# O que há nos dados\n",
+          "- Base PEDE (Pesquisa Extensiva do Desenvolvimento Educacional), anos de 2022 a 2025.\n",
+          "- Grão: cada linha de `fato_aluno_ano` é um aluno em um ano. `id_aluno` identifica o mesmo aluno em todos os anos. Para contar alunos use COUNT(DISTINCT id_aluno).\n",
+          "- \"Avaliado\" significa ter INDE no ano (`avaliado = true`). Os indicadores são nulos para quem não foi avaliado, então as médias já consideram só avaliados. Todo percentual (em fase, Pedra, prioridade, permanência) deve usar só avaliados: em 2023 e 2024 a base inclui universitários e formados sem INDE, que não existem em 2022 e 2025.\n",
+          "- Indicadores, todos de 0 a 10: INDE (índice geral), IAN (adequação de nível), IDA (desempenho acadêmico), IEG (engajamento), IAA (autoavaliação), IPS (psicossocial), IPP (psicopedagógico) e IPV (ponto de virada). A tabela `dim_indicador` explica cada um.\n",
+          "- Pedra é a faixa do INDE: Quartzo (menor), Ágata, Ametista e Topázio (maior). Ordene por `pedra_ordem`.\n",
+          "\n",
+          "# Níveis de agregação\n",
+          "- Agregue a partir das linhas de `fato_aluno_ano` por ano, fase (`fase_harmonizada_nome`), etapa de ensino, gênero, tipo de escola, Pedra, faixa de engajamento ou prioridade.\n",
+          "- Indicadores são médias: use AVG, nunca SUM. Não faça média de médias.\n",
+          "- Para o percentual de UMA categoria (por exemplo, % na Pedra Topázio), use a média de uma condição sobre todos os avaliados: 100 * AVG(CASE WHEN pedra = 'Topázio' THEN 1.0 ELSE 0.0 END) com WHERE avaliado. Nunca coloque a própria categoria no WHERE, porque o resultado vira sempre 100%.\n",
+          "\n",
+          "# Regras de cálculo\n",
+          "- Fase: para comparar anos use `fase_harmonizada` (número) e `fase_harmonizada_nome` (texto). A coluna `fase` é a fase original e mudou de significado em 2025.\n",
+          "- Defasagem: para comparar anos use `nivel_defasagem_harmonizado` ('Em fase', 'Moderada', 'Severa') e `defasagem_harmonizada` (número de fases; negativo = atrasado). As colunas `nivel_defasagem`, `defasagem` e `ian` seguem a régua oficial de cada ano, que mudou em 2025: não compare 2025 com os anos anteriores usando essas colunas.\n",
+          "- \"Em fase\" é o nível 'Em fase'. \"Defasado\" é 'Moderada' ou 'Severa'.\n",
+          "- Evolução dos mesmos alunos: use `fato_transicao_anual` (uma linha por aluno e par de anos seguidos) ou as colunas `variacao_*` de `fato_aluno_ano`. Comparar a média geral de dois anos NÃO mostra a evolução dos alunos, porque o grupo muda.\n",
+          "- Permanência: `presente_no_ano_seguinte` diz se o aluno aparece na base do ano seguinte. Só existe até 2024. Calcule para alunos avaliados e `fase_harmonizada <= 6`, porque quem conclui a Fase 7 sai por formatura.\n",
+          "- Risco: \"alunos em risco\" são os de `prioridade_acompanhamento = '1. Alta'`. Os níveis são '1. Alta', '2. Média' e '3. Baixa'. `pontos_de_atencao` vai de 0 a 7 e `sinais_de_atencao` lista os motivos, separados por ' · '.\n",
+          "- Novato é `ingressante_no_ano = true`; veterano é false.\n",
+          "- O ano mais recente é 2025. Se a pergunta não disser o ano, use 2025 e diga isso na resposta.\n",
+          "\n",
+          "# Limites de interpretação (avise quando forem relevantes)\n",
+          "- IPP não existe em 2022. Ponto de virada atingido, indicação de bolsa e recomendação de psicologia só existem em 2022.\n",
+          "- IAA igual a zero significava \"não respondeu\" e foi tratado como nulo (`autoavaliacao_respondida = false`).\n",
+          "- O IPS de 2023 tem média muito menor que a dos outros anos, por mudança no instrumento. Não interprete como piora real.\n",
+          "- Não aparecer na base do ano seguinte não é o mesmo que evasão: a planilha não registra o motivo da saída.\n",
+          "- Correlação não é causa, e não há grupo de comparação fora do programa.\n",
+          "- Os dados são pseudonimizados. Não há nomes de alunos e você não deve tentar identificar pessoas.\n",
+          "- A tabela `qualidade_dados` lista as limitações conhecidas da base."
+        ]
+      }
+    ],
+    "example_question_sqls": [
+      {
+        "id": "59a7199f030b8126599abac53715921b",
+        "question": [
+          "Qual a taxa de permanência no ano seguinte por faixa de engajamento?"
+        ],
+        "sql": [
+          "SELECT faixa_ieg,\n",
+          "       COUNT(DISTINCT id_aluno) AS alunos,\n",
+          "       ROUND(100 * AVG(CASE WHEN presente_no_ano_seguinte THEN 1.0 ELSE 0.0 END), 1) AS taxa_permanencia\n",
+          "FROM workspace.passos_gold.fato_aluno_ano\n",
+          "WHERE avaliado\n",
+          "  AND fase_harmonizada <= 6\n",
+          "  AND presente_no_ano_seguinte IS NOT NULL\n",
+          "GROUP BY faixa_ieg\n",
+          "ORDER BY faixa_ieg"
+        ],
+        "usage_guidance": [
+          "Padrão para qualquer pergunta de permanência, retenção ou saída: só avaliados, fases Alfa a 6, anos com ano seguinte conhecido."
+        ]
+      },
+      {
+        "id": "68985ebfa2b3d5c64c4883a037763069",
+        "question": [
+          "Quais sinais de atenção são mais frequentes entre os alunos de prioridade Alta em 2025?"
+        ],
+        "sql": [
+          "SELECT sinal,\n",
+          "       COUNT(DISTINCT id_aluno) AS alunos\n",
+          "FROM workspace.passos_gold.fato_aluno_ano\n",
+          "LATERAL VIEW explode(split(sinais_de_atencao, ' · ')) s AS sinal\n",
+          "WHERE ano = 2025\n",
+          "  AND prioridade_acompanhamento = '1. Alta'\n",
+          "GROUP BY sinal\n",
+          "ORDER BY alunos DESC"
+        ],
+        "usage_guidance": [
+          "A coluna sinais_de_atencao guarda vários sinais separados por ' · '. Use split e explode para contar cada um."
+        ]
+      },
+      {
+        "id": "7056f5d91ca03a6da8ba223603b0add5",
+        "question": [
+          "Como evoluiu o INDE médio e a quantidade de alunos avaliados por ano?"
+        ],
+        "sql": [
+          "SELECT ano,\n",
+          "       COUNT(DISTINCT id_aluno) AS alunos_avaliados,\n",
+          "       ROUND(AVG(inde), 2)      AS inde_medio\n",
+          "FROM workspace.passos_gold.fato_aluno_ano\n",
+          "WHERE avaliado\n",
+          "GROUP BY ano\n",
+          "ORDER BY ano"
+        ],
+        "usage_guidance": [
+          "Padrão para média de indicador por ano."
+        ]
+      },
+      {
+        "id": "73f799551662962add3100e771042a2b",
+        "question": [
+          "Liste os alunos de prioridade Alta de uma fase em 2025, do maior para o menor número de pontos."
+        ],
+        "sql": [
+          "SELECT id_aluno, fase_harmonizada_nome AS fase, turma, pontos_de_atencao, sinais_de_atencao,\n",
+          "       ROUND(ieg, 1) AS ieg, ROUND(ida, 1) AS ida, ROUND(ipv, 1) AS ipv, ROUND(inde, 2) AS inde\n",
+          "FROM workspace.passos_gold.fato_aluno_ano\n",
+          "WHERE ano = 2025\n",
+          "  AND prioridade_acompanhamento = '1. Alta'\n",
+          "  AND fase_harmonizada_nome = :fase\n",
+          "ORDER BY pontos_de_atencao DESC, inde ASC"
+        ],
+        "usage_guidance": [
+          "Padrão para listas de acompanhamento. O parâmetro fase recebe valores como 'Alfa', 'Fase 1', 'Fase 2'."
+        ],
+        "parameters": [
+          {
+            "name": "fase",
+            "type_hint": "STRING",
+            "description": [
+              "Fase na escala comparável, por exemplo 'Alfa', 'Fase 1' ou 'Fase 5'."
+            ],
+            "default_value": {
+              "values": [
+                "Fase 2"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "8ac6bf16d680a892b85bec4cb448307b",
+        "question": [
+          "Quais limitações dos dados devo considerar?"
+        ],
+        "sql": [
+          "SELECT id_verificacao, grupo, verificacao, valor_observado, detalhe\n",
+          "FROM workspace.passos_gold.qualidade_dados\n",
+          "WHERE resultado = 'Alerta'\n",
+          "ORDER BY id_verificacao"
+        ],
+        "usage_guidance": [
+          "Use para perguntas sobre qualidade, confiabilidade ou limitações da base."
+        ]
+      },
+      {
+        "id": "ad4f48afa233979693c27ce46be8056d",
+        "question": [
+          "Novatos e veteranos têm INDE e permanência diferentes?"
+        ],
+        "sql": [
+          "SELECT ano,\n",
+          "       CASE WHEN ingressante_no_ano THEN 'Novato' ELSE 'Veterano' END AS tempo_de_casa,\n",
+          "       COUNT(DISTINCT id_aluno) AS alunos,\n",
+          "       ROUND(AVG(inde), 2)      AS inde_medio,\n",
+          "       ROUND(100 * AVG(CASE WHEN fase_harmonizada <= 6 AND presente_no_ano_seguinte IS NOT NULL\n",
+          "                            THEN CASE WHEN presente_no_ano_seguinte THEN 1.0 ELSE 0.0 END END), 1) AS taxa_permanencia\n",
+          "FROM workspace.passos_gold.fato_aluno_ano\n",
+          "WHERE avaliado\n",
+          "GROUP BY ano, CASE WHEN ingressante_no_ano THEN 'Novato' ELSE 'Veterano' END\n",
+          "ORDER BY ano, tempo_de_casa"
+        ],
+        "usage_guidance": [
+          "Padrão para comparar grupos de alunos em mais de uma métrica."
+        ]
+      },
+      {
+        "id": "d845085d54164731ee358d7367c0a0ac",
+        "question": [
+          "Qual a distribuição percentual das Pedras em cada ano?"
+        ],
+        "sql": [
+          "SELECT ano,\n",
+          "       pedra,\n",
+          "       COUNT(*) AS alunos,\n",
+          "       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY ano), 1) AS pct_dos_avaliados\n",
+          "FROM workspace.passos_gold.fato_aluno_ano\n",
+          "WHERE avaliado\n",
+          "GROUP BY ano, pedra, pedra_ordem\n",
+          "ORDER BY ano, pedra_ordem"
+        ],
+        "usage_guidance": [
+          "Use só quando a pergunta pede TODAS as categorias lado a lado. Para o percentual de uma única categoria, use AVG(CASE WHEN ...) sem filtrar a categoria."
+        ]
+      },
+      {
+        "id": "da4d19f3cec21a702e3bf5ca9f7789c9",
+        "question": [
+          "Como variou o INDE dos mesmos alunos de um ano para o outro?"
+        ],
+        "sql": [
+          "SELECT transicao,\n",
+          "       COUNT(*)                     AS alunos_nos_dois_anos,\n",
+          "       ROUND(AVG(inde_origem), 2)   AS inde_medio_no_primeiro_ano,\n",
+          "       ROUND(AVG(inde_destino), 2)  AS inde_medio_no_segundo_ano,\n",
+          "       ROUND(AVG(variacao_inde), 2) AS variacao_media\n",
+          "FROM workspace.passos_gold.fato_transicao_anual\n",
+          "GROUP BY transicao\n",
+          "ORDER BY transicao"
+        ],
+        "usage_guidance": [
+          "Padrão para evolução dos MESMOS alunos. Troque inde por ida, ieg, iaa, ips, ipp ou ipv."
+        ]
+      }
+    ],
+    "join_specs": [
+      {
+        "id": "662cb4eae4ffebb41cccb347c194e4ef",
+        "left": {
+          "identifier": "workspace.passos_gold.fato_transicao_anual",
+          "alias": "fato_transicao_anual"
+        },
+        "right": {
+          "identifier": "workspace.passos_gold.dim_aluno",
+          "alias": "dim_aluno"
+        },
+        "sql": [
+          "`fato_transicao_anual`.`id_aluno` = `dim_aluno`.`id_aluno`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "comment": [
+          "Atributos fixos do aluno para análises dos mesmos alunos em dois anos."
+        ]
+      },
+      {
+        "id": "961c6c450c96852b695fab319af83d89",
+        "left": {
+          "identifier": "workspace.passos_gold.fato_aluno_ano",
+          "alias": "fato_aluno_ano"
+        },
+        "right": {
+          "identifier": "workspace.passos_gold.dim_aluno",
+          "alias": "dim_aluno"
+        },
+        "sql": [
+          "`fato_aluno_ano`.`id_aluno` = `dim_aluno`.`id_aluno`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "comment": [
+          "Atributos fixos do aluno (ano de ingresso, trajetória de Pedras)."
+        ]
+      },
+      {
+        "id": "d3d6b62b4c5e483619dc6a4723d3f957",
+        "left": {
+          "identifier": "workspace.passos_gold.fato_aluno_ano",
+          "alias": "fato_aluno_ano"
+        },
+        "right": {
+          "identifier": "workspace.passos_gold.dim_fase",
+          "alias": "dim_fase"
+        },
+        "sql": [
+          "`fato_aluno_ano`.`estrutura_fases` = `dim_fase`.`estrutura_fases` AND `fato_aluno_ano`.`fase` = `dim_fase`.`fase_num`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ],
+        "comment": [
+          "Descrição da fase original do ano (ano escolar, idade ideal, fórmula do INDE)."
+        ]
+      }
+    ],
+    "sql_snippets": {
+      "measures": [
+        {
+          "id": "16d47fa9aba49bb34657d1133e81e0a0",
+          "sql": [
+            "100 * AVG(CASE WHEN fato_aluno_ano.avaliado THEN CASE WHEN fato_aluno_ano.nivel_defasagem_harmonizado = 'Em fase' THEN 1.0 ELSE 0.0 END END)"
+          ],
+          "display_name": "% de alunos em fase (régua comparável)",
+          "synonyms": [
+            "percentual em fase",
+            "adequação de nível"
+          ],
+          "alias": "pct_em_fase",
+          "instruction": [
+            "Calculada só entre os alunos avaliados. Use esta medida para comparar anos: a régua oficial mudou em 2025."
+          ]
+        },
+        {
+          "id": "49784b30b5bf4e3d43031d56d32ac155",
+          "sql": [
+            "AVG(fato_aluno_ano.inde)"
+          ],
+          "display_name": "INDE médio",
+          "synonyms": [
+            "média do INDE"
+          ],
+          "alias": "inde_medio"
+        },
+        {
+          "id": "4d1be653b32cefff04211265a2764f89",
+          "sql": [
+            "100 * AVG(CASE WHEN fato_aluno_ano.avaliado AND fato_aluno_ano.fase_harmonizada <= 6 AND fato_aluno_ano.presente_no_ano_seguinte IS NOT NULL THEN CASE WHEN fato_aluno_ano.presente_no_ano_seguinte THEN 1.0 ELSE 0.0 END END)"
+          ],
+          "display_name": "Taxa de permanência no ano seguinte (%)",
+          "synonyms": [
+            "permanência",
+            "retenção",
+            "taxa de retenção"
+          ],
+          "alias": "taxa_permanencia",
+          "instruction": [
+            "Alunos avaliados das fases Alfa a 6 que aparecem na base do ano seguinte. Não existe para 2025."
+          ]
+        },
+        {
+          "id": "8fec42f2ecc38425b1dfa535c916470a",
+          "sql": [
+            "100 * AVG(CASE WHEN fato_aluno_ano.avaliado THEN CASE WHEN fato_aluno_ano.pedra = 'Topázio' THEN 1.0 ELSE 0.0 END END)"
+          ],
+          "display_name": "% de alunos na Pedra Topázio",
+          "synonyms": [
+            "percentual Topázio"
+          ],
+          "alias": "pct_topazio",
+          "instruction": [
+            "Calculada só entre os alunos avaliados."
+          ]
+        },
+        {
+          "id": "a136d23655025594026550c65a55f8f3",
+          "sql": [
+            "100 * AVG(CASE WHEN fato_aluno_ano.avaliado THEN CASE WHEN fato_aluno_ano.prioridade_acompanhamento = '1. Alta' THEN 1.0 ELSE 0.0 END END)"
+          ],
+          "display_name": "% de alunos em prioridade Alta",
+          "synonyms": [
+            "percentual em risco",
+            "taxa de risco"
+          ],
+          "alias": "pct_prioridade_alta",
+          "instruction": [
+            "Calculada só entre os alunos avaliados."
+          ]
+        },
+        {
+          "id": "d0835f4cdfb607e3f096c58ba3db2f23",
+          "sql": [
+            "100 * AVG(CASE WHEN fato_aluno_ano.avaliado THEN CASE WHEN fato_aluno_ano.pedra = 'Quartzo' THEN 1.0 ELSE 0.0 END END)"
+          ],
+          "display_name": "% de alunos na Pedra Quartzo",
+          "synonyms": [
+            "percentual Quartzo"
+          ],
+          "alias": "pct_quartzo",
+          "instruction": [
+            "Calculada só entre os alunos avaliados."
+          ]
+        },
+        {
+          "id": "fe8592b05bb41cc127274f491ef6ff13",
+          "sql": [
+            "COUNT(DISTINCT fato_aluno_ano.id_aluno)"
+          ],
+          "display_name": "Quantidade de alunos",
+          "synonyms": [
+            "número de alunos",
+            "total de alunos",
+            "quantos alunos"
+          ],
+          "alias": "alunos"
+        }
+      ],
+      "filters": [
+        {
+          "id": "4df52cb63f93650f6f6dd653acbbecb0",
+          "sql": [
+            "fato_aluno_ano.avaliado = TRUE"
+          ],
+          "display_name": "Alunos avaliados",
+          "synonyms": [
+            "com INDE"
+          ]
+        },
+        {
+          "id": "51bfc40ddcdd466c8d87aeed3ff70d55",
+          "sql": [
+            "fato_aluno_ano.prioridade_acompanhamento = '1. Alta'"
+          ],
+          "display_name": "Alunos em prioridade Alta",
+          "synonyms": [
+            "alunos em risco",
+            "alto risco"
+          ]
+        },
+        {
+          "id": "71d9424a1e23ae85b4be8eacae9224e5",
+          "sql": [
+            "fato_aluno_ano.fase_harmonizada <= 6"
+          ],
+          "display_name": "Fases Alfa a 6",
+          "synonyms": [
+            "base da permanência"
+          ],
+          "instruction": [
+            "Use nas análises de permanência."
+          ]
+        },
+        {
+          "id": "8653f35834c105e8e6760b67a7ef740b",
+          "sql": [
+            "fato_aluno_ano.nivel_defasagem_harmonizado IN ('Moderada', 'Severa')"
+          ],
+          "display_name": "Alunos defasados (régua comparável)",
+          "synonyms": [
+            "atrasados",
+            "com defasagem"
+          ]
+        },
+        {
+          "id": "c3ac1f4bb56ce3c681d80145bea1a442",
+          "sql": [
+            "fato_aluno_ano.ano = 2025"
+          ],
+          "display_name": "Ano mais recente",
+          "synonyms": [
+            "ano atual",
+            "último ano"
+          ]
+        }
+      ],
+      "expressions": [
+        {
+          "id": "b5b5d6b0dee5d1d4ea9584417fa034ee",
+          "sql": [
+            "CASE WHEN fato_aluno_ano.nivel_defasagem_harmonizado = 'Em fase' THEN 'Em fase' ELSE 'Defasado' END"
+          ],
+          "display_name": "Em fase ou defasado (régua comparável)",
+          "synonyms": [
+            "em fase ou defasado"
+          ],
+          "alias": "situacao_de_fase"
+        },
+        {
+          "id": "d1dd8be65312faf70865c9359fa6eb66",
+          "sql": [
+            "CASE WHEN fato_aluno_ano.ingressante_no_ano THEN 'Novato' ELSE 'Veterano' END"
+          ],
+          "display_name": "Novato ou veterano",
+          "synonyms": [
+            "novato",
+            "veterano"
+          ],
+          "alias": "tempo_de_casa"
+        }
+      ]
+    }
+  },
+  "benchmarks": {
+    "questions": [
+      {
+        "id": "01d9a907c0b54c9084f4b23b72fc4d4c",
+        "question": [
+          "Considerando só os alunos avaliados em 2024 e também em 2025, qual foi a variação média do IDA?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(AVG(variacao_ida), 2) AS variacao_media_ida\n",
+              "FROM workspace.passos_gold.fato_transicao_anual\n",
+              "WHERE ano_origem = 2024 AND ano_destino = 2025"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "05cba2b6349bdbe866694debc9542d2c",
+        "question": [
+          "Em 2025, qual o INDE médio por tipo de escola?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT tipo_instituicao,\n",
+              "       ROUND(AVG(inde), 2) AS inde_medio\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE ano = 2025 AND avaliado\n",
+              "GROUP BY tipo_instituicao\n",
+              "ORDER BY inde_medio DESC"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "0efb01b00d0c55cf97291157afed1c66",
+        "question": [
+          "Qual foi o percentual de alunos em fase em cada ano, na régua comparável entre anos?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ano,\n",
+              "       ROUND(100 * AVG(CASE WHEN nivel_defasagem_harmonizado = 'Em fase' THEN 1.0 ELSE 0.0 END), 1) AS pct_em_fase\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE avaliado\n",
+              "GROUP BY ano\n",
+              "ORDER BY ano"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "17e1b74fb95a39a939b6f317a8b04157",
+        "question": [
+          "Em 2025, qual o IPP médio dos alunos em fase e dos alunos defasados, na régua comparável?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT CASE WHEN nivel_defasagem_harmonizado = 'Em fase' THEN 'Em fase' ELSE 'Defasado' END AS situacao,\n",
+              "       ROUND(AVG(ipp), 2) AS ipp_medio\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE ano = 2025 AND avaliado\n",
+              "GROUP BY CASE WHEN nivel_defasagem_harmonizado = 'Em fase' THEN 'Em fase' ELSE 'Defasado' END\n",
+              "ORDER BY situacao"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2aca58ff322c7d1912fec45bc39d2010",
+        "question": [
+          "Qual é o IDA médio em cada faixa de engajamento?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT faixa_ieg,\n",
+              "       ROUND(AVG(ida), 2) AS ida_medio\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE avaliado\n",
+              "GROUP BY faixa_ieg\n",
+              "ORDER BY faixa_ieg"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4d026456357e0c07c8e758c7137e39bc",
+        "question": [
+          "Em 2025, quantos alunos há em cada nível de defasagem pela régua oficial do ano?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT nivel_defasagem,\n",
+              "       COUNT(DISTINCT id_aluno) AS alunos\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE ano = 2025\n",
+              "GROUP BY nivel_defasagem\n",
+              "ORDER BY nivel_defasagem"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "5686e20e6dd40fcf67977ccfbced5d6a",
+        "question": [
+          "Qual foi o IPS médio em cada ano?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ano,\n",
+              "       ROUND(AVG(ips), 2) AS ips_medio\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE avaliado\n",
+              "GROUP BY ano\n",
+              "ORDER BY ano"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "57f02f6dd26a6eff127f3b282549bef0",
+        "question": [
+          "De 2024 para 2025, quantos alunos subiram, mantiveram ou caíram de Pedra?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT movimento_pedra,\n",
+              "       COUNT(*) AS alunos\n",
+              "FROM workspace.passos_gold.fato_transicao_anual\n",
+              "WHERE ano_origem = 2024 AND ano_destino = 2025\n",
+              "GROUP BY movimento_pedra\n",
+              "ORDER BY movimento_pedra"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "81a3f44965f594656339893bedabd3ed",
+        "question": [
+          "Quantos alunos novatos de 2024 não voltaram em 2025?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(DISTINCT id_aluno) AS novatos_que_nao_voltaram\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE ano = 2024\n",
+              "  AND avaliado\n",
+              "  AND ingressante_no_ano\n",
+              "  AND fase_harmonizada <= 6\n",
+              "  AND presente_no_ano_seguinte = false"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "85c1e994e764e21f74bb717435a55c2d",
+        "question": [
+          "Qual o percentual de alunos na Pedra Topázio em cada ano?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ano,\n",
+              "       ROUND(100 * AVG(CASE WHEN pedra = 'Topázio' THEN 1.0 ELSE 0.0 END), 1) AS pct_topazio\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE avaliado\n",
+              "GROUP BY ano\n",
+              "ORDER BY ano"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "931225e8d5d4662d85169c3d1385c4c5",
+        "question": [
+          "Qual a correlação entre engajamento (IEG) e desempenho (IDA) em cada ano?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ano,\n",
+              "       ROUND(CORR(ieg, ida), 2) AS correlacao_ieg_ida\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE avaliado\n",
+              "GROUP BY ano\n",
+              "ORDER BY ano"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a870a5bfe9347166b44c53f0978ff0bd",
+        "question": [
+          "Quantos alunos estão em cada prioridade de acompanhamento em 2025?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT prioridade_acompanhamento,\n",
+              "       COUNT(DISTINCT id_aluno) AS alunos\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE ano = 2025 AND avaliado\n",
+              "GROUP BY prioridade_acompanhamento\n",
+              "ORDER BY prioridade_acompanhamento"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cc5de41baf9f1150b36b7c8c7b11c9b5",
+        "question": [
+          "Em cada ano, que percentual dos alunos avaliados tem autoavaliação muito acima do desempenho?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ano,\n",
+              "       ROUND(100 * AVG(CASE WHEN perfil_autoavaliacao = 'Percepção muito acima do desempenho' THEN 1.0 ELSE 0.0 END), 1) AS pct_muito_acima\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE avaliado\n",
+              "GROUP BY ano\n",
+              "ORDER BY ano"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d5d81fca2b20dbaec86d6c8da328e5a0",
+        "question": [
+          "Qual a taxa de permanência no ano seguinte para cada prioridade de acompanhamento?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT prioridade_acompanhamento,\n",
+              "       ROUND(100 * AVG(CASE WHEN presente_no_ano_seguinte THEN 1.0 ELSE 0.0 END), 1) AS taxa_permanencia\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE avaliado\n",
+              "  AND fase_harmonizada <= 6\n",
+              "  AND presente_no_ano_seguinte IS NOT NULL\n",
+              "GROUP BY prioridade_acompanhamento\n",
+              "ORDER BY prioridade_acompanhamento"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ead278ab3fe83a776fac20b79895dd22",
+        "question": [
+          "Qual a taxa de permanência no ano seguinte por Pedra?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT pedra,\n",
+              "       ROUND(100 * AVG(CASE WHEN presente_no_ano_seguinte THEN 1.0 ELSE 0.0 END), 1) AS taxa_permanencia\n",
+              "FROM workspace.passos_gold.fato_aluno_ano\n",
+              "WHERE avaliado\n",
+              "  AND fase_harmonizada <= 6\n",
+              "  AND presente_no_ano_seguinte IS NOT NULL\n",
+              "GROUP BY pedra, pedra_ordem\n",
+              "ORDER BY pedra_ordem"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

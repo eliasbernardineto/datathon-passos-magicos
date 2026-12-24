@@ -1,0 +1,438 @@
+{
+  "fonte": "Registro extraído das tabelas workspace.passos_gold.genie_validacao e workspace.passos_gold.genie_exploracao, gravadas pelo notebook 10_validacao_genie. As tabelas guardam também a resposta em texto e o resultado completo de cada pergunta.",
+  "agente": "Passos Mágicos · Analista de dados PEDE",
+  "rodadas": [
+    {
+      "rodada": 1,
+      "executado_em_utc": "2026-12-24 06:08",
+      "perguntas": 15,
+      "igual": 12,
+      "igual_com_escala": 0,
+      "parcial": 0,
+      "diferente": 3,
+      "segundos_por_pergunta": 14,
+      "contexto": "Primeira execução, logo depois de criar o agente."
+    },
+    {
+      "rodada": 2,
+      "executado_em_utc": "2026-12-24 06:40",
+      "perguntas": 15,
+      "igual": 15,
+      "igual_com_escala": 0,
+      "parcial": 0,
+      "diferente": 0,
+      "segundos_por_pergunta": 14,
+      "contexto": "Depois dos ajustes na camada Gold, nas instruções do agente e nas referências. Pipeline completo executado do zero (notebook 00)."
+    }
+  ],
+  "divergencias": [
+    {
+      "rodada": 1,
+      "codigo": "V01",
+      "veredito": "Diferente",
+      "detalhe": "As medidas não conferem com a referência.",
+      "sql_genie": "SELECT `ano`, ROUND(100 * AVG(CASE WHEN `nivel_defasagem_harmonizado` = 'Em fase' THEN 1.0 ELSE 0.0 END), 1) AS pct_em_fase FROM `workspace`.`passos_gold`.`fato_aluno_ano` WHERE `avaliado` = TRUE AND `nivel_defasagem_harmonizado` IS NOT NULL GROUP BY `ano` ORDER BY `ano` ASC",
+      "resultado_referencia": "[[2022, 30.1], [2023, 45.6], [2024, 53.8], [2025, 66.5]]",
+      "resultado_genie": "[[2022, 30.1], [2023, 41.6], [2024, 49.3], [2025, 66.5]]",
+      "tipo": "Erro da referência",
+      "analise": "O Genie calculou o percentual só sobre alunos avaliados (com INDE). O SQL de referência da primeira rodada usava todas as linhas, e as bases de 2023 e 2024 trazem 185 registros sem INDE, na maioria universitários e formados, quase todos em fase (177). Isso inflava o percentual desses dois anos e deixava a série incomparável com 2022 e 2025, que só têm avaliados. A resposta do Genie era a melhor definição.",
+      "ajuste": "A definição mudou em toda a solução: percentuais de defasagem e de permanência passaram a ser calculados só sobre alunos avaliados na metric view, no notebook de respostas, no dashboard, nas instruções do agente e no SQL de referência."
+    },
+    {
+      "rodada": 1,
+      "codigo": "V09",
+      "veredito": "Diferente",
+      "detalhe": "As medidas não conferem com a referência.",
+      "sql_genie": "SELECT ano, ROUND(try_divide(100.0 * COUNT(*),SUM(COUNT(*)) OVER (PARTITION BY ano)), 1) AS pct_topazio FROM workspace.passos_gold.fato_aluno_ano WHERE avaliado AND pedra = 'Topázio' GROUP BY ano ORDER BY ano",
+      "resultado_referencia": "[[2022, 15.1], [2023, 24.9], [2024, 30.9], [2025, 32.0]]",
+      "resultado_genie": "[[2022, 100.0], [2023, 100.0], [2024, 100.0], [2025, 100.0]]",
+      "tipo": "Erro do Genie",
+      "analise": "O Genie filtrou a Pedra Topázio no WHERE antes de calcular o percentual. O denominador passou a ser só os alunos de Topázio, e a resposta virou 100% em todos os anos. O texto da resposta repetiu o erro com segurança: afirmou que todos os alunos avaliados estavam na faixa mais alta do INDE.",
+      "ajuste": "Instrução nova para o agente: nunca filtrar a categoria antes de calcular a participação dela; usar AVG(CASE WHEN ...) sobre todos os avaliados. A orientação de uso da consulta de exemplo de percentual por categoria recebeu o mesmo aviso."
+    },
+    {
+      "rodada": 1,
+      "codigo": "V14",
+      "veredito": "Diferente",
+      "detalhe": "A referência tem 5 linha(s) e o Genie devolveu 4.",
+      "sql_genie": "SELECT `tipo_instituicao`, ROUND(AVG(`inde`), 2) AS `inde_medio` FROM `workspace`.`passos_gold`.`fato_aluno_ano` WHERE `ano` = 2025 AND `avaliado` = TRUE AND `tipo_instituicao` IS NOT NULL GROUP BY `tipo_instituicao` ORDER BY `tipo_instituicao`",
+      "resultado_referencia": "[[null, 1, 8.58], [\"Privada com bolsa ou parceria\", 132, 8.49], [\"Outra situação\", 4, 8.4], [\"Privada\", 18, 7.89], [\"Pública\", 906, 7.2]]",
+      "resultado_genie": "[[\"Outra situação\", 8.4], [\"Privada\", 7.89], [\"Privada com bolsa ou parceria\", 8.49], [\"Pública\", 7.2]]",
+      "tipo": "Dado sem preenchimento e pergunta mais ampla que a resposta",
+      "analise": "As médias de INDE conferem nas quatro categorias. A diferença veio de um aluno de 2025 sem tipo de escola: o Genie descarta valores nulos em agrupamentos, e a referência os mantinha. A referência também trazia a quantidade de alunos, que a pergunta não pedia.",
+      "ajuste": "Na camada Gold, o tipo de escola vazio virou a categoria \"Não informado\", para que nenhum aluno suma de um agrupamento. O SQL de referência deixou de trazer a quantidade de alunos."
+    }
+  ],
+  "perguntas": {
+    "V01": {
+      "rodada_1": "Diferente",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem.",
+      "segundos": 22.2,
+      "sql_genie": "SELECT ano, ROUND(100 * AVG(CASE WHEN nivel_defasagem_harmonizado = 'Em fase' THEN 1.0 ELSE 0.0 END), 1) AS pct_em_fase FROM workspace.passos_gold.fato_aluno_ano WHERE avaliado GROUP BY ano ORDER BY ano"
+    },
+    "V02": {
+      "rodada_1": "Igual",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem.",
+      "segundos": 16.2,
+      "sql_genie": "SELECT nivel_defasagem, COUNT(DISTINCT id_aluno) AS alunos FROM workspace.passos_gold.fato_aluno_ano WHERE ano = 2025 AND avaliado AND nivel_defasagem IS NOT NULL GROUP BY nivel_defasagem ORDER BY nivel_defasagem"
+    },
+    "V03": {
+      "rodada_1": "Igual",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 1 coluna(s) da referência conferem. O Genie trouxe 4 coluna(s) a mais.",
+      "segundos": 16.0,
+      "sql_genie": "SELECT transicao, COUNT(*) AS alunos_nos_dois_anos, ROUND(AVG(ida_origem), 2) AS ida_medio_no_primeiro_ano, ROUND(AVG(ida_destino), 2) AS ida_medio_no_segundo_ano, ROUND(AVG(variacao_ida), 2) AS variacao_media FROM workspace.passos_gold.fato_transicao_anual WHERE transicao = '2024 → 2025' GROUP BY transicao ORDER BY transicao"
+    },
+    "V04": {
+      "rodada_1": "Igual",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem.",
+      "segundos": 12.9,
+      "sql_genie": "SELECT `faixa_ieg`, ROUND(AVG(`ida`), 2) AS `ida_medio` FROM `workspace`.`passos_gold`.`fato_aluno_ano` WHERE `avaliado` GROUP BY `faixa_ieg` ORDER BY `faixa_ieg`"
+    },
+    "V05": {
+      "rodada_1": "Igual",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem.",
+      "segundos": 16.0,
+      "sql_genie": "SELECT ano, ROUND(CORR(ieg, ida), 2) AS correlacao_ieg_ida FROM workspace.passos_gold.fato_aluno_ano WHERE avaliado AND ieg IS NOT NULL AND ida IS NOT NULL GROUP BY ano ORDER BY ano"
+    },
+    "V06": {
+      "rodada_1": "Igual",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem.",
+      "segundos": 12.9,
+      "sql_genie": "SELECT ano, ROUND(100.0 * AVG(CASE WHEN perfil_autoavaliacao = 'Percepção muito acima do desempenho' THEN 1.0 ELSE 0.0 END), 1) AS pct_muito_acima_do_desempenho FROM workspace.passos_gold.fato_aluno_ano WHERE avaliado GROUP BY ano ORDER BY ano"
+    },
+    "V07": {
+      "rodada_1": "Igual",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem.",
+      "segundos": 12.8,
+      "sql_genie": "SELECT `ano`, ROUND(AVG(`ips`), 2) AS `ips_medio` FROM `workspace`.`passos_gold`.`fato_aluno_ano` WHERE `avaliado` GROUP BY `ano` ORDER BY `ano`"
+    },
+    "V08": {
+      "rodada_1": "Igual",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem.",
+      "segundos": 15.9,
+      "sql_genie": "SELECT CASE WHEN nivel_defasagem_harmonizado = 'Em fase' THEN 'Em fase' ELSE 'Defasado' END AS situacao, ROUND(AVG(ipp), 2) AS ipp_medio FROM workspace.passos_gold.fato_aluno_ano WHERE ano = 2025 AND avaliado = TRUE AND ipp IS NOT NULL GROUP BY situacao ORDER BY situacao"
+    },
+    "V09": {
+      "rodada_1": "Diferente",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem.",
+      "segundos": 12.8,
+      "sql_genie": "SELECT `ano`, ROUND(100.0 * AVG(CASE WHEN `pedra` = 'Topázio' THEN 1.0 ELSE 0.0 END), 1) AS `pct_topazio` FROM `workspace`.`passos_gold`.`fato_aluno_ano` WHERE `avaliado` = TRUE GROUP BY `ano` ORDER BY `ano` ASC"
+    },
+    "V10": {
+      "rodada_1": "Igual",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem.",
+      "segundos": 9.8,
+      "sql_genie": "SELECT prioridade_acompanhamento, COUNT(DISTINCT id_aluno) AS alunos FROM workspace.passos_gold.fato_aluno_ano WHERE ano = 2025 AND avaliado GROUP BY prioridade_acompanhamento ORDER BY prioridade_acompanhamento"
+    },
+    "V11": {
+      "rodada_1": "Igual",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem. O Genie trouxe 1 coluna(s) a mais.",
+      "segundos": 9.7,
+      "sql_genie": "SELECT prioridade_acompanhamento, COUNT(DISTINCT id_aluno) AS alunos, ROUND(100 * AVG(CASE WHEN presente_no_ano_seguinte THEN 1.0 ELSE 0.0 END), 1) AS taxa_permanencia FROM workspace.passos_gold.fato_aluno_ano WHERE avaliado AND fase_harmonizada <= 6 AND presente_no_ano_seguinte IS NOT NULL GROUP BY prioridade_acompanhamento ORDER BY prioridade_acompanhamento"
+    },
+    "V12": {
+      "rodada_1": "Igual",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem.",
+      "segundos": 12.8,
+      "sql_genie": "SELECT movimento_pedra, COUNT(DISTINCT id_aluno) AS alunos FROM workspace.passos_gold.fato_transicao_anual WHERE transicao = '2024 → 2025' AND movimento_pedra IS NOT NULL GROUP BY movimento_pedra ORDER BY movimento_pedra"
+    },
+    "V13": {
+      "rodada_1": "Igual",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem. O Genie trouxe 1 coluna(s) a mais.",
+      "segundos": 16.7,
+      "sql_genie": "SELECT pedra, COUNT(DISTINCT id_aluno) AS alunos, ROUND(100 * AVG(CASE WHEN presente_no_ano_seguinte THEN 1.0 ELSE 0.0 END), 1) AS taxa_permanencia FROM workspace.passos_gold.fato_aluno_ano WHERE avaliado AND fase_harmonizada <= 6 AND presente_no_ano_seguinte IS NOT NULL GROUP BY pedra, pedra_ordem ORDER BY pedra_ordem"
+    },
+    "V14": {
+      "rodada_1": "Diferente",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 2 coluna(s) da referência conferem.",
+      "segundos": 12.9,
+      "sql_genie": "SELECT `tipo_instituicao`, ROUND(AVG(`inde`), 2) AS `inde_medio` FROM `workspace`.`passos_gold`.`fato_aluno_ano` WHERE `ano` = 2025 AND `avaliado` = TRUE AND `tipo_instituicao` IS NOT NULL GROUP BY `tipo_instituicao` ORDER BY `tipo_instituicao`"
+    },
+    "V15": {
+      "rodada_1": "Igual",
+      "rodada_2": "Igual",
+      "detalhe": "Todas as 1 coluna(s) da referência conferem.",
+      "segundos": 12.9,
+      "sql_genie": "SELECT COUNT(DISTINCT `id_aluno`) AS `novatos_que_nao_voltaram` FROM `workspace`.`passos_gold`.`fato_aluno_ano` WHERE `ano` = 2024 AND `ingressante_no_ano` = TRUE AND `presente_no_ano_seguinte` = FALSE AND `presente_no_ano_seguinte` IS NOT NULL"
+    }
+  },
+  "exploracoes": [
+    {
+      "nome": "A. Da prioridade Alta à ação",
+      "origem_no_painel": "Página 3 do painel: quantidade de alunos em prioridade Alta no último ano (207)",
+      "rodada": 2,
+      "passos": [
+        {
+          "pergunta": "Em 2025, quantos alunos estão em prioridade Alta em cada fase, e que percentual dos alunos avaliados da fase isso representa?",
+          "sql_genie": "SELECT fase_harmonizada_nome, COUNT(DISTINCT CASE WHEN prioridade_acompanhamento = '1. Alta' THEN id_aluno END) AS alunos_prioridade_alta, COUNT(DISTINCT id_aluno) AS alunos_avaliados, ROUND(try_divide(100.0 * COUNT(DISTINCT CASE WHEN prioridade_acompanhamento = '1. Alta' THEN id_aluno END),COUNT(DISTINCT id_aluno)), 1) AS pct_prioridade_alta FROM workspace.passos_gold.fato_aluno_ano WHERE ano = 2025 AND avaliado = TRUE AND fase_harmonizada_nome IS NOT NULL GROUP BY fase_harmonizada_nome, fase_harmonizada ORDER BY fase_harmonizada",
+          "colunas": [
+            "Fase",
+            "Alunos em prioridade Alta",
+            "Alunos avaliados",
+            "% em prioridade Alta"
+          ],
+          "resultado": [
+            [
+              "Alfa",
+              29,
+              191,
+              15.2
+            ],
+            [
+              "Fase 1",
+              36,
+              146,
+              24.7
+            ],
+            [
+              "Fase 2",
+              66,
+              218,
+              30.3
+            ],
+            [
+              "Fase 3",
+              28,
+              117,
+              23.9
+            ],
+            [
+              "Fase 4",
+              25,
+              107,
+              23.4
+            ],
+            [
+              "Fase 5",
+              18,
+              177,
+              10.2
+            ],
+            [
+              "Fase 6",
+              4,
+              61,
+              6.6
+            ],
+            [
+              "Fase 7",
+              1,
+              44,
+              2.3
+            ]
+          ],
+          "leitura": "A Fase 2 concentra o maior número (66) e a maior proporção (30,3%). Das Fases 1 a 4, cerca de um em cada quatro alunos está em prioridade Alta. No ensino médio (Fases 5 a 7), fica entre 2% e 10%."
+        },
+        {
+          "pergunta": "Entre esses alunos de prioridade Alta de 2025, quais sinais de atenção aparecem mais?",
+          "sql_genie": "SELECT sinal, COUNT(DISTINCT id_aluno) AS alunos FROM workspace.passos_gold.fato_aluno_ano LATERAL VIEW explode(split(sinais_de_atencao, ' · ')) s AS sinal WHERE ano = 2025 AND prioridade_acompanhamento = '1. Alta' GROUP BY sinal ORDER BY alunos DESC",
+          "colunas": [
+            "Sinal de atenção",
+            "Alunos"
+          ],
+          "resultado": [
+            [
+              "desempenho (IDA) abaixo de 5",
+              174
+            ],
+            [
+              "ponto de virada (IPV) abaixo de 6,5",
+              161
+            ],
+            [
+              "INDE caiu 0,5 ou mais",
+              127
+            ],
+            [
+              "engajamento (IEG) abaixo de 7",
+              126
+            ],
+            [
+              "engajamento (IEG) entre 7 e 8",
+              62
+            ],
+            [
+              "defasagem de 2 fases ou mais",
+              23
+            ],
+            [
+              "engajamento (IEG) entre 8 e 9",
+              17
+            ]
+          ],
+          "leitura": "O Genie abriu sozinho a coluna de texto com os sinais de cada aluno (explode + split). Desempenho baixo aparece em 174 dos 207 alunos, e IPV baixo em 161. Engajamento abaixo de 7 aparece em 126: é o sinal de maior peso na regra, mas não o mais frequente."
+        },
+        {
+          "pergunta": "Quantos desses alunos de prioridade Alta são novatos e quantos são veteranos?",
+          "sql_genie": "SELECT CASE WHEN ingressante_no_ano THEN 'Novato' ELSE 'Veterano' END AS tempo_de_casa, COUNT(DISTINCT id_aluno) AS alunos FROM workspace.passos_gold.fato_aluno_ano WHERE ano = 2025 AND prioridade_acompanhamento = '1. Alta' GROUP BY tempo_de_casa ORDER BY tempo_de_casa",
+          "colunas": [
+            "Tempo de casa",
+            "Alunos"
+          ],
+          "resultado": [
+            [
+              "Novato",
+              49
+            ],
+            [
+              "Veterano",
+              158
+            ]
+          ],
+          "leitura": "Três em cada quatro alunos de prioridade Alta já estavam no programa. O Genie manteve o contexto da conversa (\"desses alunos\") sem que a pergunta repetisse o ano."
+        }
+      ],
+      "hipotese": "O risco de 2025 não está nos recém-chegados. Está nas Fases 1 a 4 (155 dos 207 alunos), em quem já era aluno do programa (158) e tem desempenho baixo (174). Em 127 casos o INDE caiu 0,5 ponto ou mais em relação ao ano anterior.",
+      "recomendacao": "Começar o acompanhamento pela Fase 2 (66 alunos) e priorizar reforço de desempenho, e não só resgate de engajamento. Para os 49 novatos, usar o acompanhamento de primeiro ano."
+    },
+    {
+      "nome": "B. Da queda do IDA à causa provável",
+      "origem_no_painel": "Página 1 do painel: o IDA médio caiu de 6,35 em 2024 para 5,98 em 2025",
+      "rodada": 2,
+      "passos": [
+        {
+          "pergunta": "O IDA médio caiu de 2024 para 2025. Olhando só os alunos avaliados nos dois anos, qual foi a variação média do IDA em cada fase de origem?",
+          "sql_genie": "SELECT fase_harmonizada_nome_origem AS fase_origem, COUNT(*) AS alunos_nos_dois_anos, ROUND(AVG(ida_origem), 2) AS ida_medio_2024, ROUND(AVG(ida_destino), 2) AS ida_medio_2025, ROUND(AVG(variacao_ida), 2) AS variacao_media_ida FROM workspace.passos_gold.fato_transicao_anual WHERE transicao = '2024 → 2025' AND ida_origem IS NOT NULL AND ida_destino IS NOT NULL GROUP BY fase_harmonizada_nome_origem ORDER BY fase_harmonizada_nome_origem",
+          "colunas": [
+            "Fase de origem",
+            "Alunos nos dois anos",
+            "IDA médio 2024",
+            "IDA médio 2025",
+            "Variação média"
+          ],
+          "resultado": [
+            [
+              "Alfa",
+              148,
+              7.52,
+              6.36,
+              -1.17
+            ],
+            [
+              "Fase 1",
+              146,
+              6.92,
+              5.46,
+              -1.46
+            ],
+            [
+              "Fase 2",
+              135,
+              6.44,
+              5.73,
+              -0.71
+            ],
+            [
+              "Fase 3",
+              157,
+              5.71,
+              5.96,
+              0.24
+            ],
+            [
+              "Fase 4",
+              75,
+              6.42,
+              6.85,
+              0.43
+            ],
+            [
+              "Fase 5",
+              62,
+              7.03,
+              6.86,
+              -0.17
+            ],
+            [
+              "Fase 6",
+              11,
+              7.21,
+              6.29,
+              -0.92
+            ],
+            [
+              "Fase 7",
+              19,
+              6.74,
+              7.4,
+              0.66
+            ]
+          ],
+          "leitura": "A queda não é geral. Concentra-se em quem estava no Alfa (−1,17), na Fase 1 (−1,46) e na Fase 2 (−0,71). Nas Fases 3 e 4 o IDA subiu. O Genie foi direto à tabela de transições, que compara os mesmos alunos."
+        },
+        {
+          "pergunta": "A variação do IDA foi diferente para quem avançou de fase e para quem continuou na mesma fase?",
+          "sql_genie": "SELECT CASE WHEN fases_avancadas > 0 THEN 'Avançou de fase' ELSE 'Manteve fase' END AS movimento_fase, COUNT(*) AS alunos_nos_dois_anos, ROUND(AVG(ida_origem), 2) AS ida_medio_2024, ROUND(AVG(ida_destino), 2) AS ida_medio_2025, ROUND(AVG(variacao_ida), 2) AS variacao_media_ida FROM workspace.passos_gold.fato_transicao_anual WHERE transicao = '2024 → 2025' AND ida_origem IS NOT NULL AND ida_destino IS NOT NULL GROUP BY CASE WHEN fases_avancadas > 0 THEN 'Avançou de fase' ELSE 'Manteve fase' END ORDER BY movimento_fase",
+          "colunas": [
+            "Movimento de fase",
+            "Alunos nos dois anos",
+            "IDA médio 2024",
+            "IDA médio 2025",
+            "Variação média"
+          ],
+          "resultado": [
+            [
+              "Avançou de fase",
+              611,
+              6.75,
+              6.11,
+              -0.64
+            ],
+            [
+              "Manteve fase",
+              142,
+              6.27,
+              6.08,
+              -0.2
+            ]
+          ],
+          "leitura": "Quem avançou de fase perdeu 0,64 ponto. Quem ficou na mesma fase perdeu 0,20. A queda é três vezes maior para quem mudou de fase."
+        },
+        {
+          "pergunta": "E o engajamento (IEG) desses mesmos alunos, também caiu de 2024 para 2025?",
+          "sql_genie": "SELECT COUNT(*) AS alunos_nos_dois_anos, ROUND(AVG(ieg_origem), 2) AS ieg_medio_2024, ROUND(AVG(ieg_destino), 2) AS ieg_medio_2025, ROUND(AVG(variacao_ieg), 2) AS variacao_media_ieg FROM workspace.passos_gold.fato_transicao_anual WHERE transicao = '2024 → 2025' AND ieg_origem IS NOT NULL AND ieg_destino IS NOT NULL",
+          "colunas": [
+            "Alunos nos dois anos",
+            "IEG médio 2024",
+            "IEG médio 2025",
+            "Variação média"
+          ],
+          "resultado": [
+            [
+              753,
+              8.45,
+              8.67,
+              0.22
+            ]
+          ],
+          "leitura": "Não. O engajamento dos mesmos 753 alunos subiu de 8,45 para 8,67 (+0,22). Na 1ª rodada o Genie respondeu a mesma pergunta separando os dois grupos: +0,21 para quem avançou e +0,25 para quem ficou. As duas respostas são coerentes."
+        }
+      ],
+      "hipotese": "A queda do IDA em 2025 não vem de desinteresse: o engajamento subiu. Ela aparece na passagem de fase das séries iniciais, no ano em que as fases foram reorganizadas. A prova da fase seguinte é mais difícil, e o IDA compara o aluno com a exigência da fase em que ele está.",
+      "recomendacao": "Reforçar a passagem do Alfa para as Fases 1 e 2, com nivelamento no início do ano, e acompanhar o IDA dessas turmas a cada bimestre. Antes de concluir que houve perda de aprendizado, comparar as provas de 2024 e 2025 dessas fases."
+    }
+  ],
+  "limites": [
+    "O Genie responde com segurança mesmo quando erra. Na 1ª rodada ele afirmou que 100% dos alunos estavam em Topázio. Respostas com percentuais devem ser conferidas pelo SQL, que o agente sempre mostra.",
+    "A mesma pergunta pode gerar SQL diferente a cada execução. Na exploração B, a terceira pergunta foi respondida por grupo na 1ª rodada e no total na 2ª. Os números eram coerentes, mas o nível de detalhe mudou.",
+    "O agente descarta valores vazios ao agrupar. Categorias sem preenchimento precisam existir como valor explícito na camada de dados, como foi feito com o tipo de escola.",
+    "O agente acrescenta colunas que não foram pedidas (quantidade de alunos, médias de origem e destino). Isso ajuda a leitura, mas uma comparação automática precisa aceitar colunas a mais.",
+    "A validação cobre 15 perguntas. Perguntas fora dos padrões ensinados, principalmente as que pedem causa ou previsão, devem ser tratadas como hipótese a conferir.",
+    "O Genie só enxerga a camada Gold. Não responde sobre nomes de alunos, professores ou dados que não estão no PEDE, como frequência diária ou motivo de saída."
+  ],
+  "reconferencia": "Depois da 2ª rodada, o comparador passou a conferir as medidas linha a linha, usando as colunas de categoria como chave. As 30 respostas gravadas nas duas rodadas foram reconferidas com esse comparador, sem chamar o Genie de novo: nenhum veredito mudou."
+}
