@@ -1,0 +1,12 @@
+# Dado bruto: não é versionado. O notebook 01 baixa a planilha do repositório oficial e confere o hash.
+data/raw/*.xlsx
+
+# Execução local (Spark)
+.local/
+spark-warehouse/
+metastore_db/
+derby.log
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
