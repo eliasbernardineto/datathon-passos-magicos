@@ -1,0 +1,45 @@
+DATATHON FASE 5 - POS-TECH DATA ANALYTICS (FIAP)
+Case Passos Magicos - base PEDE 2022 a 2025
+Integrantes do grupo:
+   Elias Italo Bernardi Neto - RM 371642
+   Gabriela Jorge Vieira - RM 373669
+   Leonardo Galindo da Silva - RM 372065
+   Nicoly Melhado Maia - RM 370898
+
+1. REPOSITORIO GITHUB (codigo e decisoes tecnicas)
+   https://github.com/eliasbernardineto/datathon-passos-magicos
+   Decisoes tecnicas: docs/decisoes_tecnicas.md
+
+2. CAMADA ANALITICA NO DATABRICKS (tabelas, metricas documentadas, evidencias de qualidade)
+   Workspace: https://dbc-8d611db2-6812.cloud.databricks.com
+   Catalogo workspace, esquemas passos_bronze, passos_silver e passos_gold
+   Dicionario de dados: docs/dicionario_de_dados.md
+   Qualidade dos dados (40 verificacoes): docs/qualidade_dos_dados.md
+   Respostas as 11 perguntas de negocio: docs/respostas_perguntas_de_negocio.md
+
+3. DASHBOARD AI/BI EXECUTIVO
+   https://dbc-8d611db2-6812.cloud.databricks.com/dashboardsv3/01f1ff5fde201a018b714a88c928d39a/published
+   Definicao em codigo: dashboards/painel_executivo.lvdash.json
+   Imagens das paginas: docs/evidencias
+
+4. GENIE CONFIGURADO (analista de dados conversacional)
+   https://dbc-8d611db2-6812.cloud.databricks.com/genie/rooms/01f1ff5f9d9c1b6da450aec6e55540b9
+   Contexto semantico e perguntas sugeridas: genie/contexto_semantico.md
+   Configuracao completa: genie/espaco_genie.json
+
+5. VALIDACAO DO GENIE (15 perguntas comparadas com SQL de referencia, analise das divergencias)
+   docs/validacao_genie.md
+   Perguntas e SQL de referencia: genie/perguntas_de_validacao.md
+   Registro de cada rodada: tabela workspace.passos_gold.genie_validacao
+
+6. APRESENTACAO GERENCIAL
+   apresentacao/Passos_Magicos_PEDE_apresentacao.pdf
+   apresentacao/Passos_Magicos_PEDE_apresentacao.pptx
+
+7. VIDEO DE DEMONSTRACAO (ate 5 minutos)
+   [PREENCHER LINK DO VIDEO]
+   Roteiro: docs/roteiro_video.md
+
+OBSERVACAO: o dashboard e o Genie ficam em um workspace Databricks Free Edition.
+Para abrir os links 3 e 4 e preciso ter acesso a esse workspace. As imagens e as
+definicoes no repositorio permitem conferir tudo sem esse acesso.
